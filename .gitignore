@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-ssr/
+src-tauri/target/
+.DS_Store
+Thumbs.db
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea/
