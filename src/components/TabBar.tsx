@@ -1,6 +1,7 @@
 import { Plus, X } from "lucide-react";
 import type { RequestTab } from "../types/pingbox";
 import { methodBadgeColor } from "../utils/defaultData";
+import { MOD_KEY } from "../utils/platform";
 
 interface TabBarProps {
   tabs: RequestTab[];
@@ -58,7 +59,7 @@ export function TabBar({
 
       <button
         onClick={onNewTab}
-        title="新建标签页 (Ctrl+T)"
+        title={`新建标签页 (${MOD_KEY}+T)`}
         className="p-1.5 rounded-md text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition cursor-pointer shrink-0"
       >
         <Plus className="w-3.5 h-3.5" />

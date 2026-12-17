@@ -13,7 +13,7 @@
     <a href="./LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" alt="MIT License" />
     </a>
-    <img src="https://img.shields.io/badge/Platform-Windows%20x64-0ea5e9?style=flat-square" alt="Platform Windows" />
+    <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20(Apple%20Silicon%20%26%20Intel)-0ea5e9?style=flat-square" alt="Platform Windows & macOS" />
     <img src="https://img.shields.io/badge/Stack-Tauri%202%20%2B%20Rust%20%2B%20React-f97316?style=flat-square" alt="Tech Stack" />
   </p>
 
@@ -88,9 +88,17 @@
 ## 📖 保姆级使用指南
 
 ### 第一步：下载与安装
-1. 前往 **[GitHub Releases](https://github.com/wxw1212/pingbox/releases/latest)** 下载 Windows 安装包：
-   - `PingBox_0.1.0_x64-setup.exe`（推荐，轻量向导安装）
-   - `PingBox_0.1.0_x64_en-US.msi`（企业/静默部署常用）
+1. 前往 **[GitHub Releases](https://github.com/wxw1212/pingbox/releases/latest)** 下载对应系统安装包：
+   - **Windows**：
+     - `PingBox_0.1.1_x64-setup.exe`（推荐，轻量向导安装）
+     - `PingBox_0.1.1_x64_en-US.msi`（企业/静默部署常用）
+   - **macOS**：
+     - `PingBox_0.1.1_aarch64.dmg`（Apple Silicon：M1 / M2 / M3 / M4）
+     - `PingBox_0.1.1_x64.dmg`（Intel Mac）
+     - > **macOS 首次打开提示“已损坏/无法验证开发者”时**：将 `PingBox.app` 拖入「应用程序」后，在终端执行一次：
+       > ```bash
+       > xattr -cr /Applications/PingBox.app
+       > ```
 2. 安装并启动后，左侧已内置 **「快速上手示例」** 集合与示例环境变量，无需登录即可直接调试。
 
 ### 第二步：发起第一个接口请求
@@ -128,10 +136,10 @@
 
 | 快捷键 | 功能 |
 | :--- | :--- |
-| `Ctrl + Enter` | 发送当前请求 |
-| `Ctrl + S` | 保存当前接口到左侧集合 |
-| `Ctrl + T` | 新建空白请求标签页 |
-| `Ctrl + W` | 关闭当前标签页 |
+| `Ctrl / ⌘ + Enter` | 发送当前请求 |
+| `Ctrl / ⌘ + S` | 保存当前接口到左侧集合 |
+| `Ctrl / ⌘ + T` | 新建空白请求标签页 |
+| `Ctrl / ⌘ + W` | 关闭当前标签页 |
 
 ---
 
@@ -168,6 +176,7 @@ flowchart LR
 ### 环境要求
 - [Node.js](https://nodejs.org/) v20+
 - [Rust](https://rustup.rs/) stable 工具链
+- macOS：Xcode Command Line Tools（`xcode-select --install`）
 - Windows：Visual Studio C++ Build Tools（桌面 C++ 开发工作负载）
 
 ### 启动与构建
@@ -191,8 +200,9 @@ cargo test
 ## 🗺️ Roadmap
 
 - [x] `v0.1.0`：多标签请求工作台、双分栏/深浅色切换、cURL 自动识别回填、多环境变量、Postman v2.1 导入、Windows 安装包自动发布
+- [x] `v0.1.1`：新增 **macOS（Apple Silicon `aarch64` & Intel `x86_64` `.dmg`）** 原生构建与快捷键提示适配
 - [ ] `v0.2.0`：支持 WebSocket / SSE 流式响应调试、拖拽调整分栏宽度
-- [ ] `v0.3.0`：本地文件夹工作区模式（方便团队直接 Git 同步接口）、macOS / Linux 安装包构建
+- [ ] `v0.3.0`：本地文件夹工作区模式（方便团队直接 Git 同步接口）、Linux AppImage/deb 构建
 
 ---
 

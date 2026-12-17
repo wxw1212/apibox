@@ -9,13 +9,36 @@ permissions:
   contents: write
 
 jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Release if not exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.ref_name }}"
+          if ! gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --repo "${{ github.repository }}" \
+              --title "PingBox $TAG" \
+              --notes "Cross-platform release for Windows and macOS (Apple Silicon & Intel)."
+          fi
+
   publish-tauri:
+    needs: create-release
     strategy:
       fail-fast: false
       matrix:
         include:
           - platform: windows-latest
+            rust_target: ""
             args: ""
+          - platform: macos-latest
+            rust_target: "aarch64-apple-darwin"
+            args: "--target aarch64-apple-darwin"
+          - platform: macos-latest
+            rust_target: "x86_64-apple-darwin"
+            args: "--target x86_64-apple-darwin"
 
     runs-on: ${{ matrix.platform }}
     steps:
@@ -30,6 +53,8 @@ jobs:
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_target }}
 
       - name: Rust cache
         uses: swatinem/rust-cache@v2
@@ -43,10 +68,10 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CI: true
         with:
           tagName: v__VERSION__
           releaseName: "PingBox v__VERSION__"
-          releaseBody: "See the assets to download and install PingBox."
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}

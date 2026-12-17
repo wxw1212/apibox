@@ -1,6 +1,6 @@
 [package]
 name = "pingbox"
-version = "0.1.0"
+version = "0.1.1"
 description = "PingBox — Lightweight, local-first API debugging client"
 authors = ["PingBox Contributors"]
 edition = "2021"

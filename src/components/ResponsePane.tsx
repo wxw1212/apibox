@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { AlertCircle, Check, Copy, Loader2, Search, Zap } from "lucide-react";
 import type { HttpResponsePayload } from "../types/pingbox";
 import { formatBytes } from "../utils/defaultData";
+import { MOD_KEY } from "../utils/platform";
 
 interface ResponsePaneProps {
   loading: boolean;
@@ -79,7 +80,7 @@ export function ResponsePane({ loading, response, error }: ResponsePaneProps) {
         <div className="text-xs">
           点击「发送」或按{" "}
           <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">
-            Ctrl+Enter
+            {MOD_KEY}+Enter
           </kbd>{" "}
           发起请求
         </div>
