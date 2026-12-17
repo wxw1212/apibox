@@ -36,7 +36,7 @@ mod tests {
             .duration_since(UNIX_EPOCH)
             .unwrap()
             .as_nanos();
-        let dir = std::env::temp_dir().join(format!("pingbox_store_test_{nanos}"));
+        let dir = std::env::temp_dir().join(format!("apibox_store_test_{nanos}"));
 
         assert_eq!(read_workspace_json(&dir).unwrap(), None);
         let sample = r#"{"collections":[],"environments":[]}"#;

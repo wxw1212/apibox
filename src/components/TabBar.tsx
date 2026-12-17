@@ -1,5 +1,5 @@
 import { Plus, X } from "lucide-react";
-import type { RequestTab } from "../types/pingbox";
+import type { RequestTab } from "../types/apibox";
 import { methodBadgeColor } from "../utils/defaultData";
 import { MOD_KEY } from "../utils/platform";
 

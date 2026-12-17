@@ -5,7 +5,7 @@ use url::Url;
 use crate::models::{AuthConfig, BodyConfig, FormDataField, KeyValue, ParsedCurl};
 
 /// Parses a cURL command (Bash/POSIX or Windows CMD) copied from browser DevTools,
-/// Swagger/OpenAPI, or documentation into structured PingBox request fields.
+/// Swagger/OpenAPI, or documentation into structured ApiBox request fields.
 pub fn parse_curl_command(input: &str) -> Result<ParsedCurl, String> {
     let tokens = tokenize_shell(input);
     if tokens.is_empty() {
@@ -482,7 +482,7 @@ mod tests {
         let cmd = r#"curl -X POST 'https://api.example.com/v1/items' \
             -H 'Content-Type: application/json' \
             -H 'Authorization: Bearer tok123' \
-            --data-raw '{"name":"pingbox"}'"#;
+            --data-raw '{"name":"apibox"}'"#;
 
         let parsed = parse_curl_command(cmd).unwrap();
         assert_eq!(parsed.method, "POST");
@@ -496,7 +496,7 @@ mod tests {
         ));
         assert!(matches!(
             parsed.body,
-            BodyConfig::Json { ref content } if content.contains("\"name\": \"pingbox\"")
+            BodyConfig::Json { ref content } if content.contains("\"name\": \"apibox\"")
         ));
     }
 
@@ -514,11 +514,11 @@ mod tests {
 
     #[test]
     fn parses_cookie_user_agent_referer_and_ansi_c_quoting() {
-        let cmd = r#"curl 'https://example.com/me' -b 'sid=abc; theme=dark' -A 'PingBox/0.1' -e 'https://example.com' -H $'X-Note: hi\tthere'"#;
+        let cmd = r#"curl 'https://example.com/me' -b 'sid=abc; theme=dark' -A 'ApiBox/0.1' -e 'https://example.com' -H $'X-Note: hi\tthere'"#;
         let parsed = parse_curl_command(cmd).unwrap();
         assert_eq!(parsed.method, "GET");
         assert!(parsed.headers.iter().any(|h| h.key == "Cookie" && h.value == "sid=abc; theme=dark"));
-        assert!(parsed.headers.iter().any(|h| h.key == "User-Agent" && h.value == "PingBox/0.1"));
+        assert!(parsed.headers.iter().any(|h| h.key == "User-Agent" && h.value == "ApiBox/0.1"));
         assert!(parsed.headers.iter().any(|h| h.key == "Referer" && h.value == "https://example.com"));
         assert!(parsed.headers.iter().any(|h| h.key == "X-Note" && h.value == "hi\tthere"));
     }

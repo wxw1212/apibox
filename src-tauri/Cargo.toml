@@ -1,12 +1,12 @@
 [package]
-name = "pingbox"
-version = "0.1.1"
-description = "PingBox — Lightweight, local-first API debugging client"
-authors = ["PingBox Contributors"]
+name = "apibox"
+version = "0.1.2"
+description = "ApiBox — Lightweight, local-first API debugging client"
+authors = ["ApiBox Contributors"]
 edition = "2021"
 
 [lib]
-name = "pingbox_lib"
+name = "apibox_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

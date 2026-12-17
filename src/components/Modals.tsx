@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { Check, Copy, Plus, Trash2, X } from "lucide-react";
-import type { ApiRequest, Environment, ParsedCurl } from "../types/pingbox";
+import type { ApiRequest, Environment, ParsedCurl } from "../types/apibox";
 import { generateCodeSnippet, type SnippetLang } from "../utils/codeGen";
 import { parseQueryFromUrl, uid } from "../utils/urlParams";
 import { KeyValueEditor } from "./KeyValueEditor";
@@ -395,7 +395,7 @@ export function ImportExportModal({
                   : "text-slate-500"
               }`}
             >
-              导入集合 (PingBox / Postman v2.1)
+              导入集合 (ApiBox / Postman v2.1)
             </button>
             <button
               onClick={() => setTab("export")}
@@ -423,7 +423,7 @@ export function ImportExportModal({
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 rows={8}
-                placeholder="粘贴 PingBox 导出的 JSON 或 Postman Collection v2.1 JSON..."
+                placeholder="粘贴 ApiBox 导出的 JSON 或 Postman Collection v2.1 JSON..."
                 className="w-full p-3 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs outline-none focus:border-indigo-500"
               />
               {error && <div className="text-xs text-rose-500">{error}</div>}

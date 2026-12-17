@@ -1,4 +1,4 @@
-import type { ApiRequest, RequestTab, WorkspaceData } from "../types/pingbox";
+import type { ApiRequest, RequestTab, WorkspaceData } from "../types/apibox";
 import { uid } from "./urlParams";
 
 export function createBlankRequest(name = "未命名接口"): ApiRequest {
@@ -40,7 +40,7 @@ export function createDefaultWorkspace(): WorkspaceData {
       type: "json",
       content: JSON.stringify(
         {
-          title: "Hello PingBox",
+          title: "Hello ApiBox",
           body: "Lightweight API debugging with Rust & Tauri",
           userId: 1,
         },

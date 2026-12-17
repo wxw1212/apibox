@@ -10,7 +10,7 @@ import {
   Layers,
   Zap,
 } from "lucide-react";
-import type { AppSettings, Environment } from "../types/pingbox";
+import type { AppSettings, Environment } from "../types/apibox";
 
 interface TopBarProps {
   environments: Environment[];
@@ -44,7 +44,7 @@ export function TopBar({
             <Zap className="w-4 h-4 fill-current" />
           </div>
           <span className="font-semibold text-sm tracking-tight text-slate-900 dark:text-white">
-            PingBox
+            ApiBox
           </span>
         </div>
 

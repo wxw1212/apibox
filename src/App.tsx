@@ -20,7 +20,7 @@ import type {
   ParsedCurl,
   RequestTab,
   WorkspaceData,
-} from "./types/pingbox";
+} from "./types/apibox";
 import {
   createBlankRequest,
   createDefaultWorkspace,

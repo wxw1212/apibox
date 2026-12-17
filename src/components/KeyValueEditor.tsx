@@ -1,5 +1,5 @@
 import { Plus, Trash2 } from "lucide-react";
-import type { KeyValue } from "../types/pingbox";
+import type { KeyValue } from "../types/apibox";
 import { uid } from "../utils/urlParams";
 
 interface KeyValueEditorProps {

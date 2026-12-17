@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AlertCircle, Check, Copy, Loader2, Search, Zap } from "lucide-react";
-import type { HttpResponsePayload } from "../types/pingbox";
+import type { HttpResponsePayload } from "../types/apibox";
 import { formatBytes } from "../utils/defaultData";
 import { MOD_KEY } from "../utils/platform";
 

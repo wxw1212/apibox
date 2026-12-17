@@ -1,4 +1,4 @@
-import type { KeyValue } from "../types/pingbox";
+import type { KeyValue } from "../types/apibox";
 
 export function uid(prefix = "id"): string {
   return `${prefix}-${Math.random().toString(36).slice(2, 9)}-${Date.now().toString(36)}`;

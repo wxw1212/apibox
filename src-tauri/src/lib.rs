@@ -21,5 +21,5 @@ pub fn run() {
             save_workspace,
         ])
         .run(tauri::generate_context!())
-        .expect("error while running PingBox");
+        .expect("error while running ApiBox");
 }

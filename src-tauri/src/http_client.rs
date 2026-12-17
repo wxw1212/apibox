@@ -269,7 +269,7 @@ mod tests {
                 let n = socket.read(&mut buf).await.unwrap_or(0);
                 let req_str = String::from_utf8_lossy(&buf[..n]).to_string();
                 assert!(req_str.contains("GET /hello?foo=bar"));
-                assert!(req_str.to_lowercase().contains("x-custom: pingbox"));
+                assert!(req_str.to_lowercase().contains("x-custom: apibox"));
 
                 let body = r#"{"ok":true}"#;
                 let resp = format!(
@@ -297,7 +297,7 @@ mod tests {
             headers: vec![KeyValue {
                 id: "2".to_string(),
                 key: "X-Custom".to_string(),
-                value: "pingbox".to_string(),
+                value: "apibox".to_string(),
                 enabled: true,
             }],
             auth: AuthConfig::None,

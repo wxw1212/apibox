@@ -17,7 +17,7 @@ import type {
   FormDataField,
   HttpMethod,
   KeyValue,
-} from "../types/pingbox";
+} from "../types/apibox";
 import { methodBadgeColor } from "../utils/defaultData";
 import { parseQueryFromUrl, syncUrlWithParams, uid } from "../utils/urlParams";
 import { KeyValueEditor } from "./KeyValueEditor";

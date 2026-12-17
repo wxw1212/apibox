@@ -14,7 +14,7 @@ import type {
   ApiRequest,
   CollectionFolder,
   HistoryItem,
-} from "../types/pingbox";
+} from "../types/apibox";
 import { methodBadgeColor } from "../utils/defaultData";
 
 interface SidebarProps {

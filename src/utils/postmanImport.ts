@@ -6,7 +6,7 @@ import type {
   HttpMethod,
   KeyValue,
   WorkspaceData,
-} from "../types/pingbox";
+} from "../types/apibox";
 import { uid } from "./urlParams";
 
 const VALID_METHODS = new Set<HttpMethod>([
@@ -22,7 +22,7 @@ const VALID_METHODS = new Set<HttpMethod>([
 export function exportCollectionsJson(collections: CollectionFolder[]): string {
   return JSON.stringify(
     {
-      format: "pingbox-v1",
+      format: "apibox-v1",
       exportedAt: new Date().toISOString(),
       collections,
     },
@@ -32,12 +32,12 @@ export function exportCollectionsJson(collections: CollectionFolder[]): string {
 }
 
 /**
- * Imports either PingBox JSON (`pingbox-v1` / WorkspaceData) or Postman Collection v2.1 JSON.
+ * Imports either ApiBox JSON (`apibox-v1` / WorkspaceData) or Postman Collection v2.1 JSON.
  */
 export function importCollectionsFromJson(rawJson: string): CollectionFolder[] {
   const parsed = JSON.parse(rawJson) as Record<string, unknown>;
 
-  // 1. PingBox format
+  // 1. ApiBox format
   if (Array.isArray(parsed.collections)) {
     return (parsed.collections as CollectionFolder[]).map((folder) => ({
       id: folder.id || uid("col"),
@@ -82,7 +82,7 @@ export function importCollectionsFromJson(rawJson: string): CollectionFolder[] {
     return folders;
   }
 
-  throw new Error("无法识别的 JSON 格式（支持 PingBox JSON 与 Postman v2.1）");
+  throw new Error("无法识别的 JSON 格式（支持 ApiBox JSON 与 Postman v2.1）");
 }
 
 function convertPostmanRequest(entry: Record<string, unknown>): ApiRequest {

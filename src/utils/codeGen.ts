@@ -1,4 +1,4 @@
-import type { ApiRequest } from "../types/pingbox";
+import type { ApiRequest } from "../types/apibox";
 import { syncUrlWithParams } from "./urlParams";
 
 export type SnippetLang = "curl" | "fetch" | "python";

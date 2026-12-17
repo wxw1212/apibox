@@ -1,14 +1,14 @@
 <div align="center">
-  <img src="./src-tauri/icons/128x128.png" alt="PingBox Logo" width="84" height="84" />
-  <h1>PingBox</h1>
+  <img src="./src-tauri/icons/128x128.png" alt="ApiBox Logo" width="84" height="84" />
+  <h1>ApiBox</h1>
   <p>
     <strong>轻量级、纯本地、免登录的现代桌面端 API 接口调试工具</strong><br />
     <em>Lightweight, local-first API debugging desktop client built with Tauri 2.0 + Rust + React.</em>
   </p>
 
   <p>
-    <a href="https://github.com/wxw1212/pingbox/releases/latest">
-      <img src="https://img.shields.io/github/v/release/wxw1212/pingbox?style=flat-square&color=6366f1&label=Release" alt="Latest Release" />
+    <a href="https://github.com/wxw1212/apibox/releases/latest">
+      <img src="https://img.shields.io/github/v/release/wxw1212/apibox?style=flat-square&color=6366f1&label=Release" alt="Latest Release" />
     </a>
     <a href="./LICENSE">
       <img src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" alt="MIT License" />
@@ -18,23 +18,23 @@
   </p>
 
   <p>
-    <a href="#-为什么选择-pingbox">为什么选择 PingBox</a> •
+    <a href="#-为什么选择-apibox">为什么选择 ApiBox</a> •
     <a href="#-界面与核心功能">界面与功能</a> •
     <a href="#-保姆级使用指南">使用指南</a> •
     <a href="#-下载与安装">下载安装</a> •
     <a href="#-本地开发">本地开发</a>
   </p>
 
-  <img src="./docs/screenshots/hero-dark.png" alt="PingBox 主界面（深色模式）" width="100%" />
+  <img src="./docs/screenshots/hero-dark.png" alt="ApiBox 主界面（深色模式）" width="100%" />
 </div>
 
 ---
 
-## ✨ 为什么选择 PingBox？
+## ✨ 为什么选择 ApiBox？
 
-日常开发调试接口时，我们往往只需要一个**打开即用、不占内存、不强制登录**的工具。**PingBox** 参考了 [EasyPostman](https://github.com/lakernote/easy-postman) 的本地优先理念，并使用 **Tauri 2.0 + Rust (`reqwest`)** 重新打造：
+日常开发调试接口时，我们往往只需要一个**打开即用、不占内存、不强制登录**的工具。**ApiBox** 参考了 [EasyPostman](https://github.com/lakernote/easy-postman) 的本地优先理念，并使用 **Tauri 2.0 + Rust (`reqwest`)** 重新打造：
 
-| 对比维度 | **PingBox** | Postman | EasyPostman |
+| 对比维度 | **ApiBox** | Postman | EasyPostman |
 | :--- | :--- | :--- | :--- |
 | **底层架构** | **Tauri 2.0 + Rust + React** | Electron (Node + Chromium) | Java 17 + Swing |
 | **安装包体积** | **~5–10 MB** | ~150+ MB | ~80+ MB（含 JRE） |
@@ -51,7 +51,7 @@
 宽屏显示器推荐使用**左右分栏**，左侧编辑请求、右侧实时对照响应；笔记本屏幕可一键切回经典的**上下分栏**，同时支持深色 / 浅色主题记忆。
 
 <p align="center">
-  <img src="./docs/screenshots/split-light.png" alt="PingBox 左右分栏与浅色模式" width="100%" />
+  <img src="./docs/screenshots/split-light.png" alt="ApiBox 左右分栏与浅色模式" width="100%" />
 </p>
 
 ---
@@ -62,7 +62,7 @@
 - **方式二（带实时预览）**：点击顶部 **「导入 cURL」**，粘贴后 200ms 实时预览识别结果，自由选择「回填到当前标签页」或「新建标签页导入」。
 
 <p align="center">
-  <img src="./docs/screenshots/curl-import.png" alt="PingBox cURL 自动识别回填弹窗" width="90%" />
+  <img src="./docs/screenshots/curl-import.png" alt="ApiBox cURL 自动识别回填弹窗" width="90%" />
 </p>
 
 ---
@@ -71,16 +71,16 @@
 支持管理多套环境（如 `Dev` / `Staging` / `Prod`），在 URL、Query 参数、Headers、Auth Token 与 JSON Body 中使用 `{{baseUrl}}`、`{{token}}` 等占位符，切换环境即可一键切换整套接口目标。
 
 <p align="center">
-  <img src="./docs/screenshots/env-manager.png" alt="PingBox 环境变量管理" width="90%" />
+  <img src="./docs/screenshots/env-manager.png" alt="ApiBox 环境变量管理" width="90%" />
 </p>
 
 ---
 
 ### 4. 一键生成多语言代码 & Postman 迁移
-调试通过的接口可一键导出为 **`cURL`**、**`JavaScript fetch`** 或 **`Python requests`** 代码片段，同时支持导入 **Postman Collection v2.1 JSON** 与导出 PingBox JSON。
+调试通过的接口可一键导出为 **`cURL`**、**`JavaScript fetch`** 或 **`Python requests`** 代码片段，同时支持导入 **Postman Collection v2.1 JSON** 与导出 ApiBox JSON。
 
 <p align="center">
-  <img src="./docs/screenshots/code-snippet.png" alt="PingBox 生成多语言请求代码片段" width="90%" />
+  <img src="./docs/screenshots/code-snippet.png" alt="ApiBox 生成多语言请求代码片段" width="90%" />
 </p>
 
 ---
@@ -88,16 +88,16 @@
 ## 📖 保姆级使用指南
 
 ### 第一步：下载与安装
-1. 前往 **[GitHub Releases](https://github.com/wxw1212/pingbox/releases/latest)** 下载对应系统安装包：
+1. 前往 **[GitHub Releases](https://github.com/wxw1212/apibox/releases/latest)** 下载对应系统安装包：
    - **Windows**：
-     - `PingBox_0.1.1_x64-setup.exe`（推荐，轻量向导安装）
-     - `PingBox_0.1.1_x64_en-US.msi`（企业/静默部署常用）
+     - `ApiBox_0.1.2_x64-setup.exe`（推荐，轻量向导安装）
+     - `ApiBox_0.1.2_x64_en-US.msi`（企业/静默部署常用）
    - **macOS**：
-     - `PingBox_0.1.1_aarch64.dmg`（Apple Silicon：M1 / M2 / M3 / M4）
-     - `PingBox_0.1.1_x64.dmg`（Intel Mac）
-     - > **macOS 首次打开提示“已损坏/无法验证开发者”时**：将 `PingBox.app` 拖入「应用程序」后，在终端执行一次：
+     - `ApiBox_0.1.2_aarch64.dmg`（Apple Silicon：M1 / M2 / M3 / M4）
+     - `ApiBox_0.1.2_x64.dmg`（Intel Mac）
+     - > **macOS 首次打开提示“已损坏/无法验证开发者”时**：将 `ApiBox.app` 拖入「应用程序」后，在终端执行一次：
        > ```bash
-       > xattr -cr /Applications/PingBox.app
+       > xattr -cr /Applications/ApiBox.app
        > ```
 2. 安装并启动后，左侧已内置 **「快速上手示例」** 集合与示例环境变量，无需登录即可直接调试。
 
@@ -109,8 +109,8 @@
 
 ### 第三步：用 cURL 快速调试线上/浏览器接口
 1. 在 Chrome DevTools → Network 中右键任意请求 → **Copy → Copy as cURL (bash / cmd)**。
-2. 切回 PingBox，直接把内容 **`Ctrl + V` 粘贴到地址栏**，或点击顶部 **「导入 cURL」**。
-3. PingBox 会自动完成以下识别与归位：
+2. 切回 ApiBox，直接把内容 **`Ctrl + V` 粘贴到地址栏**，或点击顶部 **「导入 cURL」**。
+3. ApiBox 会自动完成以下识别与归位：
    - `Authorization: Bearer ...` / `-u user:pass` → 自动提取到 **Auth** 标签页
    - `-b` Cookie / `-A` User-Agent / `-e` Referer / `-H` → 自动归入 **Headers**
    - JSON Body → 自动识别并格式化缩进
@@ -118,7 +118,7 @@
 
 ### 第四步：从 Postman 迁移集合
 1. 在 Postman 中将 Collection 导出为 **Collection v2.1 (JSON)**。
-2. 在 PingBox 顶部点击 **「导入 / 导出」** → 粘贴 JSON → 点击 **「确认导入」**，即可完整还原文件夹目录、请求参数、Header、Auth 与 Body。
+2. 在 ApiBox 顶部点击 **「导入 / 导出」** → 粘贴 JSON → 点击 **「确认导入」**，即可完整还原文件夹目录、请求参数、Header、Auth 与 Body。
 
 ---
 
@@ -201,6 +201,7 @@ cargo test
 
 - [x] `v0.1.0`：多标签请求工作台、双分栏/深浅色切换、cURL 自动识别回填、多环境变量、Postman v2.1 导入、Windows 安装包自动发布
 - [x] `v0.1.1`：新增 **macOS（Apple Silicon `aarch64` & Intel `x86_64` `.dmg`）** 原生构建与快捷键提示适配
+- [x] `v0.1.2`：正式更名为 **ApiBox**，品牌与仓库全面统一
 - [ ] `v0.2.0`：支持 WebSocket / SSE 流式响应调试、拖拽调整分栏宽度
 - [ ] `v0.3.0`：本地文件夹工作区模式（方便团队直接 Git 同步接口）、Linux AppImage/deb 构建
 
@@ -208,4 +209,4 @@ cargo test
 
 ## 📄 License
 
-本项目基于 [MIT](./LICENSE) 协议开源。如果 **PingBox** 对你的日常开发有帮助，欢迎点一个 **Star ⭐** 支持！
+本项目基于 [MIT](./LICENSE) 协议开源。如果 **ApiBox** 对你的日常开发有帮助，欢迎点一个 **Star ⭐** 支持！
